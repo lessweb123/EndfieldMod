@@ -53,6 +53,7 @@ tasks.withType(JavaCompile).configureEach {
 
 	options.compilerArgs.addAll([
 			"-Xlint:deprecation",
+			"-Xpkginfo:always",
 			"--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED",
 			"--add-exports", "java.base/jdk.internal.module=ALL-UNNAMED",
 			"--add-exports", "java.base/jdk.internal.reflect=ALL-UNNAMED"

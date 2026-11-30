@@ -4,7 +4,6 @@ import endfield.util.CollectionObjectMap;
 import endfield.util.Strings2;
 import kotlin.jvm.JvmClassMappingKt;
 import kotlin.reflect.KClass;
-import kotlin.text.StringsKt;
 import org.objectweb.asm.Type;
 
 public class ClassName {
@@ -66,7 +65,7 @@ public class ClassName {
 			case 'J' -> "long";
 			case 'F' -> "float";
 			case 'D' -> "double";
-			case 'L' -> StringsKt.trimEnd(signatureName.substring(1), ';');
+			case 'L' -> Strings2.trimEnd(signatureName.substring(1), ';');
 			case '[' -> descToInternal(signatureName.substring(1));
 			default -> throw new IllegalArgumentException("Illegal class name: " + signatureName);
 		};

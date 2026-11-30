@@ -9,6 +9,7 @@ import endfield.util.Reflections;
 import endfield.util.SpecialMethodAccessor;
 import endfield.util.aspector.AspectExtends;
 import endfield.util.aspector.RuntimeAspector;
+import endfield.util.aspector.RuntimeAspector.AspectDelegate;
 import endfield.util.aspector.RuntimeAspector.AspectDelegate.DeclDelegate;
 import endfield.util.aspector.Shared;
 import endfield.util.aspector.Stub;
@@ -26,8 +27,10 @@ import endfield.util.handler.ObjectHandler;
 import kotlin.NotImplementedError;
 import org.jetbrains.annotations.TestOnly;
 
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.lang.invoke.MethodType;
 import java.lang.invoke.VarHandle.AccessMode;
 import java.util.Arrays;
@@ -43,29 +46,21 @@ public class Test extends @Stub Random {
 
 	public final String str = "";
 
-	public @TestAnno(
-			num = 325,
-			text = "test text",
-			type = Aspect.class,
-			types = {Aspect.class, AccessStub.class},
-			enums = {Using.AFTER_RETURN, Using.OVERRIDE},
-			ints = {12, 25, 74, 1}
-	) String test(String a) {
+	@TestAnno(num = 325, text = "test text", type = Aspect.class, types = {Aspect.class, AccessStub.class}, enums = {Using.AFTER_RETURN, Using.OVERRIDE}, ints = {12, 25, 74, 1})
+	public String test(String a) {
 		return a;
 	}
 
 	public static void test1() {
 		try {
-			BytecodeClassLoader loader = new BytecodeClassLoader(RuntimeAspector.class.getClassLoader());
+			AspectDelegate delegate = RuntimeAspector.withMaker(ProxyAspectFactory::new, PackageAccessHandler::packageAccessHandler);
 
-			Package pack = RuntimeAspector.withMaker(ProxyAspectFactory::new, PackageAccessHandler::packageAccessHandler, it -> {
-				it.use(loader);
+			delegate.use(new BytecodeClassLoader(RuntimeAspector.class.getClassLoader()));
 
-				DeclDelegate<?> aspectDecl = it.apply(it.open(ClassLoader.class), LoaderAspect.class);
+			DeclDelegate<?> aspectDecl = delegate.apply(delegate.open(ClassLoader.class), LoaderAspect.class);
 
-				Aspect instance = (Aspect) aspectDecl.instance();
-				return instance.definePackage(Object.class);
-			});
+			Aspect instance = (Aspect) aspectDecl.instance();
+			Package pack = instance.definePackage(Object.class);
 
 			Log.info(pack);
 		} catch (Throwable e) {
@@ -130,7 +125,7 @@ public class Test extends @Stub Random {
 
 	public static void test6() {
 		try {
-			TestData source = new TestData(325, 799.9f, "arknights"), target = new TestData(-1, -1, "none");
+			TestData source = new TestData(325, 799.9f, "arknights"), target = new TestData();
 			ObjectHandler.copyField(source, target);
 			Log.info(target);
 		} catch (Throwable e) {
@@ -258,6 +253,7 @@ public class Test extends @Stub Random {
 	}
 
 	@Retention(RetentionPolicy.RUNTIME)
+	@Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.CONSTRUCTOR, ElementType.LOCAL_VARIABLE, ElementType.ANNOTATION_TYPE, ElementType.PACKAGE, ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
 	public @interface TestAnno {
 		int num();
 

@@ -19,7 +19,6 @@ import endfield.util.Strings2;
 import kotlin.Pair;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
-import kotlin.text.StringsKt;
 import mindustry.ui.Fonts;
 import org.commonmark.node.Node;
 
@@ -100,7 +99,7 @@ public abstract class RendererContext {
 	UrlHandler resolveUrlHandler(String url) {
 		MatchResult schemeMatch = Strings2.matchAt(schemeTypePattern, url, 0);
 		if (schemeMatch == null) return defaultUrlHandler;
-		String scheme = StringsKt.trimEnd(schemeMatch.group(), ':');
+		String scheme = Strings2.trimEnd(schemeMatch.group(), ':');
 
 		UrlHandler urlHandler = urlHandlers.get(scheme);
 

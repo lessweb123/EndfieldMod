@@ -85,7 +85,7 @@ public class CollectionOrderedSet<E> extends CollectionObjectSet<E> {
 		if (contains(after)) return false;
 		if (!super.remove(before)) return false;
 		super.add(after);
-		orderedItems.set(orderedItems.indexOf(before, false), after);
+		orderedItems.set(orderedItems.indexOf(before), after);
 		return true;
 	}
 

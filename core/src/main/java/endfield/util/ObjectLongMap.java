@@ -166,10 +166,9 @@ public class ObjectLongMap<K> implements Iterable<ObjectLongHolder<K>>, Eachable
 		}
 	}
 
-	@SuppressWarnings("unchecked")
 	public void putAll(Object... values) {
 		for (int i = 0; i < values.length / 2; i++) {
-			put((K) values[i * 2], (long) values[i * 2 + 1]);
+			put(keyComponentType.cast(values[i * 2]), (long) values[i * 2 + 1]);
 		}
 	}
 

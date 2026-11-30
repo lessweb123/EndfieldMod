@@ -85,6 +85,23 @@ public final class Strings2 {
 		return index == -1 ? str : str.substring(0, index);
 	}
 
+	public static String trimStart(String str, char ch) {
+		int length = str.length();
+		for (int i = 0; i < length; i++) {
+			if (str.charAt(i) != ch) return str.substring(i);
+		}
+
+		return "";
+	}
+
+	public static String trimEnd(String str, char ch) {
+		for (int i = str.length() - 1; i >= 0; i--) {
+			if (str.charAt(i) != ch) return str.substring(0, i + 1);
+		}
+
+		return "";
+	}
+
 	public static MatchResult matchAt(Pattern pattern, String input, int index) {
 		Matcher matcher = pattern.matcher(input).useAnchoringBounds(false).useTransparentBounds(true).region(index, input.length());
 		return matcher.lookingAt() ? matcher.toMatchResult() : null;

@@ -129,10 +129,9 @@ public class ObjectBoolMap<K> implements Iterable<ObjectBoolHolder<K>>, Eachable
 			put(entry.key, entry.value);
 	}
 
-	@SuppressWarnings("unchecked")
 	public void putAll(Object... values) {
 		for (int i = 0; i < values.length / 2; i++) {
-			put((K) values[i * 2], (boolean) values[i * 2 + 1]);
+			put(keyComponentType.cast(values[i * 2]), (boolean) values[i * 2 + 1]);
 		}
 	}
 

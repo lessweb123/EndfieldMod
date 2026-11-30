@@ -1,6 +1,5 @@
 package endfield.desktop;
 
-import endfield.core.EndFieldMod;
 import endfield.util.ConstructorAccessor;
 import endfield.util.FieldAccessor;
 import endfield.util.MethodAccessor;
@@ -13,7 +12,6 @@ import endfield.util.PlatformImpl;
 import endfield.util.aspector.accesses.PackageAccessHandler;
 import endfield.util.aspector.classes.ClassAccessor;
 import endfield.util.handler.ObjectHandler;
-import sun.reflect.ReflectionFactory;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles.Lookup;
@@ -41,9 +39,13 @@ public class DesktopImpl implements PlatformImpl {
 
 	static {
 		try {
-			lookup = (Lookup) ReflectionFactory.getReflectionFactory()
+			// We can only hope once again that 'sun.misc.Unsafe' will not be deleted.
+			lookup = (Lookup) LegacyUnsafer.getObjectStatic(Lookup.class.getDeclaredField("IMPL_LOOKUP"));
+
+			// 'sun.reflect.ReflectionFactory.newConstructorForSerialization' does not work after Java28.
+			/*lookup = (Lookup) ReflectionFactory.getReflectionFactory()
 					.newConstructorForSerialization(Lookup.class, Lookup.class.getDeclaredConstructor(Class.class, Class.class, int.class))
-					.newInstance(EndFieldMod.class, null, -1);
+					.newInstance(DesktopImpl.class, null, -1);*/
 
 			cloneMethod = lookup.findSpecial(Object.class, "clone", MethodType.methodType(Object.class), Object.class);
 

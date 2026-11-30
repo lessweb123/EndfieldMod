@@ -1,7 +1,6 @@
 package endfield.desktop;
 
 import arc.util.Log;
-import endfield.core.EndFieldMod;
 import jdk.internal.module.Modules;
 import jdk.internal.reflect.Reflection;
 
@@ -71,7 +70,7 @@ public final class Demodulator {
 	}
 
 	static void openModules() throws Throwable {
-		Module base = Object.class.getModule(), main = EndFieldMod.class.getModule();
+		Module base = Object.class.getModule(), main = Demodulator.class.getModule();
 
 		openModule(base, "java.lang", main);
 		openModule(base, "java.lang.invoke", main);

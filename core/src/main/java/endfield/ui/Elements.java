@@ -54,7 +54,6 @@ import arc.util.Strings;
 import arc.util.Time;
 import arc.util.Tmp;
 import endfield.Vars2;
-import endfield.ui.dialogs.GameDataDialog;
 import endfield.ui.dialogs.PowerGraphInfoDialog;
 import endfield.util.Constant;
 import endfield.util.handler.FieldHandler;
@@ -68,8 +67,10 @@ import mindustry.gen.Tex;
 import mindustry.graphics.Pal;
 import mindustry.type.ItemStack;
 import mindustry.type.PayloadStack;
+import mindustry.type.Planet;
 import mindustry.ui.Links;
 import mindustry.ui.Styles;
+import mindustry.ui.dialogs.BaseDialog;
 import mindustry.world.meta.Stat;
 import mindustry.world.meta.StatCat;
 import mindustry.world.meta.StatValue;
@@ -80,7 +81,7 @@ public final class Elements {
 	public static final float LEN = 60f, OFFSET = 12f;
 
 	public static PowerGraphInfoDialog powerInfoDialog;
-	public static GameDataDialog gameDataDialog;
+	public static BaseDialog gameDataDialog;
 
 	static final Vec2 ctrlVec = new Vec2();
 	static final Vec2 point = new Vec2(-1, -1);
@@ -99,7 +100,26 @@ public final class Elements {
 	public static void load() {
 		powerInfoDialog = new PowerGraphInfoDialog();
 
-		gameDataDialog = new GameDataDialog();
+		gameDataDialog = new BaseDialog("@text.cleardata") {{
+			addCloseButton();
+
+			cont.table(Tex.button, cat -> {
+				Seq<Planet> planets = Vars.content.planets();
+				for (int i = 0; i < planets.size; i++) {
+					Planet planet = planets.get(i);
+					if (planet != null && planet.accessible && planet.techTree != null && planet.sectors.any()) {
+						cat.button(
+								Core.bundle.get("text.clearresearch") + ": " + planet.localizedName, Icon.trash, Styles.flatt, Vars.iconMed,
+								() -> Vars.ui.showConfirm(Core.bundle.get("text.clearresearch-confirm") + planet.localizedName, () -> Vars2.resetTree(planet.techTree))
+						).growX().marginLeft(8).height(50).row();
+						cat.button(
+								Core.bundle.get("text.clearcampaignsaves") + ": " + planet.localizedName, Icon.trash, Styles.flatt, Vars.iconMed,
+								() -> Vars.ui.showConfirm(Core.bundle.get("text.clearcampaignsaves-confirm") + planet.localizedName, () -> Vars2.resetSaves(planet.sectors))
+						).growX().marginLeft(8).height(50).row();
+					}
+				}
+			}).width(400f).row();
+		}};
 	}
 
 	/** Based on {@link UI#formatAmount(long)} but for floats. */

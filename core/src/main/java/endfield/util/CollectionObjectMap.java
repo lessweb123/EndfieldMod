@@ -144,10 +144,9 @@ public class CollectionObjectMap<K, V> extends AbstractMap<K, V> implements Iter
 		return put(entry.getKey(), entry.getValue());
 	}
 
-	@SuppressWarnings("unchecked")
 	public void putAll(Object... values) {
 		for (int i = 0; i < values.length / 2; i++) {
-			put((K) values[i * 2], (V) values[i * 2 + 1]);
+			put(keyComponentType.cast(values[i * 2]), valueComponentType.cast(values[i * 2 + 1]));
 		}
 	}
 
@@ -182,9 +181,7 @@ public class CollectionObjectMap<K, V> extends AbstractMap<K, V> implements Iter
 
 			return out;
 		} catch (CloneNotSupportedException e) {
-			CollectionObjectMap<K, V> out = new CollectionObjectMap<>(keyComponentType, valueComponentType);
-			out.putAll(this);
-			return out;
+			return new CollectionObjectMap<>(this);
 		}
 	}
 
