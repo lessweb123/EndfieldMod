@@ -62,7 +62,7 @@ import static endfield.Vars2.modName;
 /**
  * Defines the {@linkplain Effect visual effects} this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Fx2 {
 	public static final float lightningAlign = 0.5f;

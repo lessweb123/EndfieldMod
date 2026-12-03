@@ -79,7 +79,7 @@ import static endfield.Vars2.platformImpl;
  * Main entry point of the mod. Handles startup things like content loading, entity registering, and utility
  * bindings.
  *
- * @author LessWeb
+ * @author zxcv4826
  * @see Vars2
  */
 public final class EndFieldMod extends Mod {

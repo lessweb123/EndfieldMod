@@ -22,7 +22,7 @@ import static mindustry.Vars.renderer;
 /**
  * Defines the {@linkplain CacheLayer cache layer}s this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class CacheLayer2 {
 	public static Seq<AtlasPackHandle> handles = new Seq<>(AtlasPackHandle.class);

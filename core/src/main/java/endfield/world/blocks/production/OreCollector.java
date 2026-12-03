@@ -60,7 +60,7 @@ import static mindustry.Vars.world;
 
 /**
  * @author LaoHuaJi
- * @author LessWeb
+ * @author zxcv4826
  */
 public class OreCollector extends Block {
 	public static Seq<Tile> tmpClusters = new Seq<>(Tile.class);

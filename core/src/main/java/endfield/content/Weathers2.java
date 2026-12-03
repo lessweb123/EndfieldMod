@@ -21,7 +21,7 @@ import static endfield.Vars2.modName;
 /**
  * Defines the {@linkplain Weather weather} this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Weathers2 {
 	public static EffectWeather wind;

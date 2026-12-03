@@ -35,9 +35,9 @@ public final class Vars2 {
 	/** Commonly used static read-only String. Do not change unless you know what you're doing. */
 	public static final String modName = "endfield";
 	/** The author of this mod. */
-	public static final String author = "LessWeb";
+	public static final String author = "zxcv4826";
 	/** The GitHub address of this mod. */
-	public static final String linkGitHub = "https://github.com/lessweb123/EndfieldMod";
+	public static final String linkGitHub = "https://github.com/zxcv4826/EndfieldMod";
 
 	public static PlatformImpl platformImpl;
 

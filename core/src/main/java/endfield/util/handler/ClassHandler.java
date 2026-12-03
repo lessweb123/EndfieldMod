@@ -144,7 +144,7 @@ public final class ClassHandler {
 			else if (clazz == short.class) return (T) Short.valueOf((short) 0);
 			else if (clazz == double.class) return (T) Double.valueOf(0d);
 			else if (clazz == char.class) return (T) Character.valueOf('\u0000');
-			else throw new IllegalArgumentException("unsupported primitive types:" + clazz.getName());
+			else return null;
 		} else if (clazz == String.class) {
 			return (T) "";
 		} else {

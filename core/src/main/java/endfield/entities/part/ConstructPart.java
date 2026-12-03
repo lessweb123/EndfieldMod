@@ -13,7 +13,7 @@ import mindustry.graphics.Drawf;
 /**
  * Draws a region with a construct animation, is meant to be used only on units.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public class ConstructPart extends DrawPart {
 	/** Appended to unit/weapon/block name and drawn. */

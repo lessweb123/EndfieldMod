@@ -24,7 +24,7 @@ import static mindustry.Vars.world;
 /**
  * Connect the core warehouse.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public class CoreStorageBlock extends StorageBlock {
 	public int range = 15;

@@ -24,7 +24,7 @@ import static mindustry.content.UnitTypes.*;
 /**
  * Sets up content {@link TechNode tech tree nodes}. Loaded after every other content is instantiated.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class TechTrees {
 	public static TechNode context = null;

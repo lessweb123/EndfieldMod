@@ -31,7 +31,7 @@ import static endfield.Vars2.platformImpl;
 /**
  * Reflection utilities, mainly for wrapping reflective operations to eradicate checked exceptions.
  *
- * @author LessWeb
+ * @author zxcv4826
  * @since 1.0.6
  */
 public final class Reflections {

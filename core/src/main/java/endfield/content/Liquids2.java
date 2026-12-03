@@ -16,7 +16,7 @@ import mindustry.type.Liquid;
 /**
  * Defines the {@linkplain Liquid liquid} this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Liquids2 {
 	static final int coldPlasmaId = Draws.nextTaskId(), hotPlasmaId = Draws.nextTaskId();

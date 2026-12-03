@@ -132,7 +132,7 @@ import static endfield.Vars2.modName;
 /**
  * Defines the {@linkplain UnitType units} this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class UnitTypes2 {
 	public static final String EPHEMERAS = "ephemeras";

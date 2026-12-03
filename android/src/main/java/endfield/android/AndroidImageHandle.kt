@@ -33,7 +33,7 @@ class AndroidImageHandle : ImageHandle {
 	companion object {
 		@JvmField
 		val listener: OnHeaderDecodedListener =
-			OnHeaderDecodedListener { decoder: ImageDecoder, _: ImageInfo, _: ImageDecoder.Source ->
+			OnHeaderDecodedListener { decoder, _, _ ->
 				decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE)
 				decoder.setTargetColorSpace(ColorSpace.get(ColorSpace.Named.LINEAR_SRGB))
 			}

@@ -14,7 +14,7 @@ import java.util.Arrays;
  * search.
  *
  * @author EBwilson
- * @author LessWeb
+ * @author zxcv4826
  */
 public class FunctionType implements Poolable {
 	static final Pool<FunctionType> recyclePool = Pools.get(FunctionType.class, FunctionType::new);

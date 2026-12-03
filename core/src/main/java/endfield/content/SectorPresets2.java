@@ -6,7 +6,7 @@ import mindustry.type.SectorPreset;
 /**
  * Defines the {@linkplain SectorPreset maps} this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class SectorPresets2 {
 	//serpulo

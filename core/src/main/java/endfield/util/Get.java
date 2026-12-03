@@ -65,7 +65,7 @@ import static endfield.util.GetKt.sneakyThrow;
  * Input-output utilities, providing very specific functions that aren't really commonly used, but often
  * enough to require me to write a class for it.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Get {
 	public static final Rand rand = new Rand(), rand2 = new Rand();

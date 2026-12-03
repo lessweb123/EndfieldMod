@@ -29,7 +29,7 @@ import static endfield.Vars2.modName;
 /**
  * Defines the {@linkplain Shader shader}s this mod offers.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Shaders2 {
 	public static Fi shadersDir = Vars2.internalTree.child("shaders");

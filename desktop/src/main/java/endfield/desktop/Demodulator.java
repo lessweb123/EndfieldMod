@@ -21,7 +21,7 @@ import static endfield.util.GetKt.sneakyThrow;
  * and it is only available on the desktop platform. Any behavior of this class is not allowed on the
  * Android platform.</strong>
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Demodulator {
 	static final MethodHandle implAddOpens;

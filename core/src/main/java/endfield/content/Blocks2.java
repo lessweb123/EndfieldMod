@@ -299,7 +299,7 @@ import static endfield.Vars2.modName;
  * <p>It is now quite large in a scale, even approaching the size of vanilla's {@link Blocks}.
  * But I don't want to divide it into multiple classes.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Blocks2 {
 	//environment

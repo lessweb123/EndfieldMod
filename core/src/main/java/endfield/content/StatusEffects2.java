@@ -27,7 +27,7 @@ import mindustry.world.meta.StatUnit;
 /**
  * Sets up content {@link StatusEffect status effects}. Loaded after every other content is instantiated.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class StatusEffects2 {
 	public static StatusEffect2 overheat, regenerating, breached, radiation, flamePoint, ultFireBurn;

@@ -65,7 +65,7 @@ import static endfield.util.GetKt.sneakyThrow;
 /**
  * MultiCrafter. You can freely choose to change the production formula.
  *
- * @author LessWeb
+ * @author zxcv4826
  * @see endfield.world.blocks.heat.HeatMultiCrafter heat
  * @since 1.0.6
  */

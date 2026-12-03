@@ -220,7 +220,9 @@ public class Test extends @Stub Random {
 	}
 
 	public enum TestEnum implements Cloneable {
-		A, B, C
+		A, B, C;
+
+		TestEnum() {}
 	}
 
 	public static class TestData {
@@ -248,7 +250,10 @@ public class Test extends @Stub Random {
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(intValue, floatValue, stringValue);
+			int h = intValue;
+			h = 31 * h + Float.floatToIntBits(floatValue);
+			h = 31 * h + Objects.hashCode(stringValue);
+			return h;
 		}
 	}
 

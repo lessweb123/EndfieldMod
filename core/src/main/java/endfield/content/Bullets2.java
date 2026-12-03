@@ -75,7 +75,7 @@ import static endfield.Vars2.modName;
 /**
  * Some preset bullets. Perhaps it will be used multiple times.
  *
- * @author LessWeb
+ * @author zxcv4826
  */
 public final class Bullets2 {
 	public static BulletType basicMissile, boidMissile, sapArtilleryFrag, continuousSapLaser;
